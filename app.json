@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Busan Speak",
+    "slug": "busan-dialect-trainer",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "busanspeak",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.example.busanspeak"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#fcfaff"
+      }
+    },
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

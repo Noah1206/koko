@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Localingua Preview</title>
+    <style>
+      :root {
+        --orange: #ea5c2a;
+        --black: #1e1e1e;
+        --off: #fcfaff;
+        --gray: #85818b;
+        --line: #e6e1e8;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--off);
+        color: var(--black);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, sans-serif;
+        overflow: hidden;
+      }
+      .phone {
+        width: min(100vw, 430px);
+        min-height: 100svh;
+        margin: 0 auto;
+        position: relative;
+        padding: max(22px, env(safe-area-inset-top)) 22px max(18px, env(safe-area-inset-bottom));
+        overflow: hidden;
+      }
+      .glow {
+        position: absolute;
+        left: -120px;
+        right: -120px;
+        bottom: -170px;
+        height: 390px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 50% 34%, rgba(234,92,42,.17), rgba(234,92,42,.04) 48%, transparent 70%);
+        animation: breathe 5.8s ease-in-out infinite;
+      }
+      @keyframes breathe {
+        0%, 100% { transform: translateX(-18px) scale(1); }
+        50% { transform: translateX(18px) scale(1.04); }
+      }
+      .brand {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        position: relative;
+        z-index: 2;
+      }
+      .brand strong {
+        display: block;
+        color: var(--orange);
+        font-size: 16px;
+        font-weight: 950;
+        letter-spacing: 2.4px;
+      }
+      .brand span {
+        display: block;
+        margin-top: 6px;
+        color: var(--gray);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 1.8px;
+      }
+      .pill {
+        border: 1px solid rgba(30,30,30,.1);
+        border-radius: 999px;
+        padding: 7px 10px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        font-weight: 900;
+      }
+      .pill::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 99px;
+        background: #2bd36f;
+      }
+      .friend-stack {
+        height: 235px;
+        position: relative;
+        margin-top: 72px;
+        animation: drop 720ms cubic-bezier(.2,.8,.2,1) both;
+      }
+      .shadow-card {
+        width: 285px;
+        height: 168px;
+        background: var(--orange);
+        border-radius: 34px;
+        position: absolute;
+        left: 50%;
+        top: 38px;
+        transform: translateX(-50%) rotate(8deg);
+      }
+      .friend-card {
+        width: 306px;
+        min-height: 188px;
+        position: absolute;
+        left: 50%;
+        top: 18px;
+        transform: translateX(-50%) rotate(-5deg);
+        background: rgba(252,250,255,.98);
+        border: 1px solid rgba(30,30,30,.08);
+        border-radius: 34px;
+        padding: 24px;
+        box-shadow: 0 22px 34px rgba(0,0,0,.14);
+      }
+      @keyframes drop {
+        from { transform: translateY(-38px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+      .avatar {
+        width: 58px;
+        height: 58px;
+        border-radius: 20px;
+        background: var(--black);
+        color: var(--off);
+        display: grid;
+        place-items: center;
+        font-size: 28px;
+        font-weight: 950;
+      }
+      .name {
+        margin-top: 15px;
+        font-size: 34px;
+        line-height: .95;
+        font-weight: 950;
+        letter-spacing: -1.5px;
+      }
+      .meta {
+        margin-top: 6px;
+        color: var(--gray);
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .wave {
+        height: 54px;
+        margin-top: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .wave i {
+        width: 8px;
+        border-radius: 999px;
+        background: var(--orange);
+        animation: wave 840ms ease-in-out infinite alternate;
+      }
+      .wave i:nth-child(1) { height: 24px; }
+      .wave i:nth-child(2) { height: 38px; animation-delay: 90ms; }
+      .wave i:nth-child(3) { height: 54px; animation-delay: 180ms; }
+      .wave i:nth-child(4) { height: 34px; animation-delay: 270ms; }
+      .wave i:nth-child(5) { height: 46px; animation-delay: 360ms; }
+      @keyframes wave { to { transform: scaleY(.55); opacity: .78; } }
+      .copy {
+        animation: copyIn 680ms 220ms cubic-bezier(.2,.8,.2,1) both;
+      }
+      @keyframes copyIn {
+        from { transform: translateY(-22px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+      .eyebrow {
+        color: var(--orange);
+        font-weight: 950;
+        letter-spacing: 2.4px;
+        font-size: 14px;
+        margin-bottom: 16px;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(40px, 11vw, 48px);
+        line-height: .98;
+        letter-spacing: -2.2px;
+        font-weight: 950;
+      }
+      p {
+        margin: 20px 0 0;
+        color: var(--gray);
+        font-size: 18px;
+        line-height: 1.45;
+        font-weight: 800;
+      }
+      .chat {
+        display: grid;
+        gap: 11px;
+        margin-top: 20px;
+      }
+      .bubble {
+        max-width: 88%;
+        border: 1px solid var(--line);
+        background: white;
+        border-radius: 24px;
+        padding: 15px 16px;
+        font-size: 15px;
+        line-height: 1.42;
+        font-weight: 800;
+      }
+      .speaker {
+        color: var(--orange);
+        font-size: 12px;
+        font-weight: 950;
+        letter-spacing: 1px;
+        margin-bottom: 6px;
+      }
+      .user {
+        justify-self: end;
+        background: var(--orange);
+        color: white;
+        border-color: var(--orange);
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .actions button {
+        flex: 1;
+        min-height: 44px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: white;
+        font-weight: 950;
+        color: var(--black);
+      }
+      .input {
+        position: absolute;
+        left: 22px;
+        right: 22px;
+        bottom: max(16px, env(safe-area-inset-bottom));
+        display: flex;
+        gap: 9px;
+      }
+      .mic {
+        width: 48px;
+        border: 0;
+        border-radius: 18px;
+        background: var(--black);
+        color: white;
+        font-size: 20px;
+      }
+      .field {
+        flex: 1;
+        min-height: 48px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: white;
+        color: #aaa5ae;
+        display: flex;
+        align-items: center;
+        padding: 0 14px;
+        font-size: 15px;
+        font-weight: 800;
+      }
+      .send {
+        border: 0;
+        border-radius: 18px;
+        background: var(--orange);
+        color: white;
+        padding: 0 16px;
+        font-weight: 950;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="phone">
+      <div class="glow"></div>
+      <section class="brand">
+        <div>
+          <strong>LOCALINGUA</strong>
+          <span>TALK WITH A REAL KOREAN FRIEND</span>
+        </div>
+        <div class="pill">Harin</div>
+      </section>
+
+      <section class="friend-stack">
+        <div class="shadow-card"></div>
+        <div class="friend-card">
+          <div class="avatar">하</div>
+          <div class="name">Harin</div>
+          <div class="meta">Busan · playful · not a teacher</div>
+          <div class="wave"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </section>
+
+      <section class="copy">
+        <div class="eyebrow">ONE FUNCTION / FIRST CHAT</div>
+        <h1>Talk with a Korean dialect friend, not a textbook.</h1>
+        <p>Start one real conversation. Feedback appears only when you ask.</p>
+      </section>
+
+      <section class="chat">
+        <div class="bubble"><div class="speaker">Harin</div>Hey, I’m Harin. 부산 친구라고 생각하면 돼 🙂</div>
+        <div class="bubble"><div class="speaker">Harin</div>오늘은 식당에서 주문하는 상황 해보자. 너는 손님, 나는 식당 이모야.</div>
+        <div class="bubble user">돼지국밥 하나 주세요.</div>
+      </section>
+
+      <section class="actions">
+        <button>Make it natural</button>
+        <button>Save phrase</button>
+      </section>
+
+      <section class="input">
+        <button class="mic">🎙</button>
+        <div class="field">Reply to Harin...</div>
+        <button class="send">Send</button>
+      </section>
+    </main>
+  </body>
+</html>
